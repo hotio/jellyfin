@@ -14,15 +14,15 @@ ARG VERSION
 RUN apt update && \
     apt install -y --no-install-recommends --no-install-suggests \
         gnupg && \
-    curl -fsSL "https://repo.jellyfin.org/ubuntu/jellyfin_team.gpg.key" | apt-key add - && \
-    echo "deb [arch=arm64] https://repo.jellyfin.org/ubuntu noble main" | tee /etc/apt/sources.list.d/jellyfin.list && \
+    curl -fsSL "https://repo.jellyfin.org/ubuntu/jellyfin_team.gpg.key" | gpg --dearmor -o /etc/apt/keyrings/jellyfin_team.gpg && \
+    echo "deb [arch=arm64 signed-by=/etc/apt/keyrings/jellyfin_team.gpg] https://repo.jellyfin.org/ubuntu resolute main" | tee /etc/apt/sources.list.d/jellyfin.list && \
     apt update && \
     apt install -y --no-install-recommends --no-install-suggests \
         libjemalloc2 && \
     mkdir -p /usr/lib/jellyfin && ln -s /usr/lib/aarch64-linux-gnu/libjemalloc.so.2 /usr/lib/jellyfin/libjemalloc.so.2 && \
     apt install -y --no-install-recommends --no-install-suggests \
-        jellyfin-server=${VERSION}+ubu2404 \
-        jellyfin-web=${VERSION}+ubu2404 \
+        jellyfin-server=${VERSION}+ubu2604 \
+        jellyfin-web=${VERSION}+ubu2604 \
         jellyfin-ffmpeg8 && \
 # clean up
     apt purge -y gnupg && \
